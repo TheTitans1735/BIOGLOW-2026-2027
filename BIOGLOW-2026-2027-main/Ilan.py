@@ -7,46 +7,87 @@ from pybricks.parameters import Icon, Color, Button, Direction
 from robot import Robot,time_it,Stop, over_roll
 ilan=Robot()
 
+async def stop_all():
+    """
+    עוצר את כל המנועים
+    """
+    ilan.motor_front.stop()
+    ilan.left_motor.stop()
+    ilan.right_motor.stop()
+    ilan.motor_front.stop()
+
+async def garden():
+    debug=True
+    await ilan.drive_straight(6, 500)
+    await ilan.wfb(debug)
+    await ilan.run_front_motor(500, 100)
+    await ilan.wfb(debug)
+    await ilan.run_front_motor(-500, -100)
+    await ilan.wfb(debug)
+    await ilan.drive_straight(17, 500)
+    await ilan.wfb(debug)
+    await ilan.run_front_motor(500, 90)
+    await ilan.wfb(debug)
+    await ilan.drive_straight(-3, 500)
+    await ilan.wfb(debug)
+    await ilan.run_front_motor(-500, -90)
+    await ilan.wfb(debug)
+    await ilan.drive_straight(-15, 500)
+
+async def nature():
+    debug=True
+    await ilan.drive_straight(80.5, 500)
+    await ilan.wfb(debug)
+    await ilan.turn(84.5, 150)
+    await ilan.wfb(debug)
+    await ilan.drive_straight_with_pid_old(4.5, 20)
+    await ilan.wfb(debug)
+    await ilan.run_front_motor(-500, -90)
+    await ilan.wfb(debug)
+    await ilan.run_front_motor(500, 90)
+    await ilan.wfb(debug)
+    await ilan.drive_straight(-35, 500)
+    await ilan.wfb(debug)
 
 
-# detected_color_icons= {
+detected_color_icons= {
     
-#     # מגדיר אייקון לכל צבע
+    # מגדיר אייקון לכל צבע
 
-#     Color.BLUE: Icon.TRIANGLE_LEFT,
-#     Color.YELLOW: Icon.SAD,
-#     Color.WHITE: Icon.PAUSE,
-#     Color.RED: Icon.TRIANGLE_LEFT,
-#     Color.GRAY: Icon.HAPPY,
-#     Color.BLACK: Icon.HEART,
-# }
-
-
-# colors_actions={
-
-#     # מבצע פעולות לפי צבע וכפתור 
+    Color.BLUE: Icon.TRIANGLE_LEFT,
+    Color.YELLOW: Icon.SAD,
+    Color.WHITE: Icon.CLOCKWISE,
+    Color.RED: Icon.TRIANGLE_LEFT,
+    Color.GRAY: Icon.HAPPY,
+    Color.BLACK: Icon.HEART,
+}
 
 
+colors_actions={
 
-#     Color.BLUE:{
+    # מבצע פעולות לפי צבע וכפתור 
+
+
+
+    Color.BLUE:{
         
-#     },
-#     Color.YELLOW:{
+    },
+    Color.YELLOW:{
+        Button.BLUETOOTH: nature
+    },
+    Color.WHITE:{
+        Button.BLUETOOTH: garden
+    },
+    Color.RED:{
         
-#     },
-#     Color.WHITE:{
+    },
+    Color.GRAY:{
         
-#     },
-#     Color.RED:{
+    },
+    Color.BLACK:{
         
-#     },
-#     Color.GRAY:{
-        
-#     },
-#     Color.BLACK:{
-        
-#     }
-# }
+    }
+}
     
 
 async def detect_color_and_run():
