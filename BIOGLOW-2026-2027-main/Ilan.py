@@ -20,19 +20,22 @@ async def garden():
     debug=True
     await ilan.drive_straight(6, 500)
     await ilan.wfb(debug)
-    await ilan.run_front_motor(500, 100)
+    await ilan.run_front_motor_fast(70, 0.3)
     await ilan.wfb(debug)
-    await ilan.run_front_motor(-500, -100)
+    await ilan.run_front_motor_fast(-70, 0.5)
     await ilan.wfb(debug)
-    await ilan.drive_straight(17, 500)
+    await ilan.drive_straight(18, 500)
     await ilan.wfb(debug)
-    await ilan.run_front_motor(500, 90)
+    await ilan.run_front_motor(130, 100)
     await ilan.wfb(debug)
-    await ilan.drive_straight(-3, 500)
+    await multitask(
+        ilan.curve(100, 10, 100),
+        ilan.drive_straight(-16, 100)
+    )
     await ilan.wfb(debug)
-    await ilan.run_front_motor(-500, -90)
+    await ilan.run_front_motor(-130, -100)
     await ilan.wfb(debug)
-    await ilan.drive_straight(-15, 500)
+    await ilan.drive_straight(-50, 500)
 
 async def nature():
     debug=True
@@ -49,7 +52,12 @@ async def nature():
     await ilan.drive_straight(-35, 500)
     await ilan.wfb(debug)
 
-
+async def map():
+    debug=True
+    for _ in range(2):
+        await ilan.drive_straight(15,40)
+        await ilan. wfb(debug)
+        await ilan.drive_straight(-5,30)
 detected_color_icons= {
     
     # מגדיר אייקון לכל צבע
@@ -123,7 +131,7 @@ async def stop_if_dressing_removed():
     while await ilan.color_sensor.color() != Color.NONE:
         await wait(100)
     for _ in range(3):
-        await ilan.hub.speaker.beep()   
+        await ilan.hub.speaker.play_notes([("C5", 100)], 100)   
         await wait(100)
          
         
