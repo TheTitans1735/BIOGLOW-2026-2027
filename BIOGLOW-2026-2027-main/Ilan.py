@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from pybricks.hubs import PrimeHub
 from pybricks.pupdevices import Motor, ColorSensor, ForceSensor
 from pybricks.robotics import DriveBase
@@ -17,6 +18,7 @@ async def stop_all():
     ilan.motor_front.stop()
 
 async def garden():
+
     debug=True
     await ilan.drive_straight(6, 500)
     await ilan.wfb(debug)
@@ -50,17 +52,23 @@ async def nature():
     await ilan.wfb(debug)
 
 
-detected_color_icons= {
-    
-    # מגדיר אייקון לכל צבע
+async def mapog():
+    for _ in range(2):
+        await ilan.drive_straight(15,40)
+        await ilan.drive_straight(-5,30)
 
+
+
+# מגדיר אייקון לכל צבע
+detected_color_icons= {
     Color.BLUE: Icon.TRIANGLE_LEFT,
     Color.YELLOW: Icon.SAD,
     Color.WHITE: Icon.CLOCKWISE,
     Color.RED: Icon.TRIANGLE_LEFT,
     Color.GRAY: Icon.HAPPY,
     Color.BLACK: Icon.HEART,
-}
+    Color.GREEN: Icon.STAR,
+}   
 
 
 colors_actions={
@@ -73,7 +81,8 @@ colors_actions={
         
     },
     Color.YELLOW:{
-        Button.BLUETOOTH: nature
+        Button.BLUETOOTH: nature,
+        # Button.LEFT: mapog
     },
     Color.WHITE:{
         Button.BLUETOOTH: garden
@@ -85,7 +94,10 @@ colors_actions={
         
     },
     Color.BLACK:{
-        
+
+    },
+    Color.GREEN: {
+        Button.BLUETOOTH: mapog
     }
 }
     
