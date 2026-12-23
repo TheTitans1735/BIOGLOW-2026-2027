@@ -25,6 +25,7 @@
             "type": "debugpy",
             "request": "launch",
             "module": "pybricksdev",
+            "cwd": "${workspaceFolder}\\BIOGLOW-2026-2027-main",
             "args": [
                 "run",
                 "ble",
