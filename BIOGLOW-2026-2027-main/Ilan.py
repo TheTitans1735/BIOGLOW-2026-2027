@@ -18,26 +18,24 @@ async def stop_all():
     ilan.motor_front.stop()
 
 async def garden():
-
     debug=True
-    await ilan.drive_straight(6, 500)
+    await ilan.drive_straight(8.5, 500)
     await ilan.wfb(debug)
     await ilan.run_front_motor_fast(70, 0.3)
     await ilan.wfb(debug)
+    await ilan.drive_straight(-1, 150)
+    await ilan.wfb(debug)
     await ilan.run_front_motor_fast(-70, 0.5)
     await ilan.wfb(debug)
-    await ilan.drive_straight(17, 500)
+    await ilan.drive_straight(16.5, 500)
     await ilan.wfb(debug)
     await ilan.run_front_motor(130, 100)
     await ilan.wfb(debug)
-    await multitask(
-        ilan.curve(100, 10, 100),
-        ilan.drive_straight(-16, 500,True,False,False)
-    )
+    await ilan.drive_straight(-16, 500,True,False,False)
     await ilan.wfb(debug)
     await ilan.run_front_motor(-130, -100)
     await ilan.wfb(debug)
-    await ilan.drive_straight(-50, 500)
+    await ilan.drive_straight(-70, 1000)
 
 
 async def nature():
@@ -69,6 +67,20 @@ async def seeds():
     debug=True
     await ilan.drive_straight(3,100)
 
+async def biologia():
+    debug=True
+    await ilan.drive_straight(-35, 350)
+    await wait(500)
+    await ilan.drive_straight(50, 500)
+
+async def monkeys():
+    debug=False
+    await ilan.drive_straight(35, 500)
+    await ilan.wfb(debug)
+    await ilan.run_front_motor_fast(100, 0.3)
+    await ilan.wfb(debug)
+    await ilan.drive_straight(-50, 100)
+
 
 detected_color_icons = {
     # מגדיר אייקון לכל צבע
@@ -79,7 +91,7 @@ detected_color_icons = {
     Color.RED: Icon.TRIANGLE_LEFT,
     Color.GRAY: Icon.HAPPY,
     Color.BLACK: Icon.HEART,
-    Color.GREEN: Icon.STAR,
+    Color.GREEN: Icon.TRUE, 
 }   
 
 
@@ -94,8 +106,8 @@ colors_actions={
     },
     Color.YELLOW:{
         Button.BLUETOOTH: nature,
-        Button.LEFT_UP: seeds,,
-        # Button.LEFT: mapog
+        Button.LEFT: seeds,
+        Button.RIGHT: monkeys,
     },
     Color.WHITE:{
         Button.BLUETOOTH: garden
@@ -107,6 +119,7 @@ colors_actions={
         
     },
     Color.BLACK:{
+        Button.BLUETOOTH: biologia,
 
     },
     Color.GREEN: {
