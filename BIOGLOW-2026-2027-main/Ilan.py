@@ -26,18 +26,19 @@ async def garden():
     await ilan.wfb(debug)
     await ilan.run_front_motor_fast(-70, 0.5)
     await ilan.wfb(debug)
-    await ilan.drive_straight(18, 500)
+    await ilan.drive_straight(17, 500)
     await ilan.wfb(debug)
     await ilan.run_front_motor(130, 100)
     await ilan.wfb(debug)
     await multitask(
         ilan.curve(100, 10, 100),
-        ilan.drive_straight(-16, 100)
+        ilan.drive_straight(-16, 500,True,False,False)
     )
     await ilan.wfb(debug)
     await ilan.run_front_motor(-130, -100)
     await ilan.wfb(debug)
     await ilan.drive_straight(-50, 500)
+
 
 async def nature():
     debug=False
@@ -64,9 +65,14 @@ async def mapog():
         await ilan.drive_straight(15,40)
         await ilan.wfb(debug)
         await ilan.drive_straight(-5,30)
+async def seeds():
+    debug=True
+    await ilan.drive_straight(3,100)
 
-# מגדיר אייקון לכל צבע
-detected_color_icons= {
+
+detected_color_icons = {
+    # מגדיר אייקון לכל צבע
+
     Color.BLUE: Icon.TRIANGLE_LEFT,
     Color.YELLOW: Icon.SAD,
     Color.WHITE: Icon.CLOCKWISE,
@@ -88,6 +94,7 @@ colors_actions={
     },
     Color.YELLOW:{
         Button.BLUETOOTH: nature,
+        Button.LEFT_UP: seeds,,
         # Button.LEFT: mapog
     },
     Color.WHITE:{
