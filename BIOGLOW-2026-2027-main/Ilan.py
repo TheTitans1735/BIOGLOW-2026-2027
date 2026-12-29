@@ -40,7 +40,7 @@ async def garden():
     await ilan.drive_straight(-50, 500)
 
 async def nature():
-    debug=True
+    debug=False
     await ilan.drive_straight(80.5, 500)
     await ilan.wfb(debug)
     await ilan.turn(84.5, 150)
@@ -55,7 +55,7 @@ async def nature():
     await ilan.wfb(debug)
 
 async def mapog():
-    debug=True
+    debug=False
     for _ in range(2):
         await ilan.drive_straight(15,40)
         await ilan.wfb(debug)
