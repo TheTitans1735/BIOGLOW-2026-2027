@@ -29,10 +29,10 @@ async def garden():
     await ilan.wfb(debug)
     await ilan.run_front_motor_fast(-70, 0.5)
     await ilan.wfb(debug)
-    await ilan.drive_straight(16.5, 500)
+    await ilan.drive_straight(18.5, 500)
     await ilan.wfb(debug)
-    await ilan.run_front_motor(130, 100)
-    await ilan.wfb(debug)
+    await ilan.run_front_motor(80, 100)
+    await wait(500)
     await ilan.drive_straight(-16, 500,True,False,False)
     await ilan.drive_straight(-2, 500)
     await ilan.drive_straight(2, 500)
@@ -54,8 +54,15 @@ async def nature():
     await ilan.wfb(debug)
     await ilan.run_front_motor(500, 90)
     await ilan.wfb(debug)
-    await ilan.drive_straight(-35, 500)
+    await ilan.drive_straight(-42.75, 500)
+    debug=True
     await ilan.wfb(debug)
+    await ilan.turn(-37, 150)
+    await ilan.wfb(debug)
+    await ilan.run_front_motor(-500, -50)
+    await ilan.wfb(debug)
+    await ilan.drive_straight(35, 350)
+
 
     # async def pigs():
     
