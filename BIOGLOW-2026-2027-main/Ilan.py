@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+
+
 from pybricks.hubs import PrimeHub
 from pybricks.pupdevices import Motor, ColorSensor, ForceSensor
 from pybricks.robotics import DriveBase
@@ -18,7 +20,7 @@ async def stop_all():
     ilan.motor_front.stop()
 
 async def garden():
-    debug=True
+    debug=False
     await ilan.drive_straight(8.5, 500)
     await ilan.wfb(debug)
     await ilan.run_front_motor_fast(70, 0.3)
@@ -32,6 +34,8 @@ async def garden():
     await ilan.run_front_motor(130, 100)
     await ilan.wfb(debug)
     await ilan.drive_straight(-16, 500,True,False,False)
+    await ilan.drive_straight(-2, 500)
+    await ilan.drive_straight(2, 500)
     await ilan.wfb(debug)
     await ilan.run_front_motor(-130, -100)
     await ilan.wfb(debug)
@@ -55,21 +59,42 @@ async def nature():
 
     # async def pigs():
     
-
-
-async def mapog():
+async def tree():
     debug=False
-    for _ in range(2):
-        await ilan.drive_straight(15,40)
-        await ilan.wfb(debug)
-        await ilan.drive_straight(-5,30)
-async def seeds():
-    debug=True
-    await ilan.drive_straight(3,100)
+    await ilan.drive_straight(-40, 500)
+    await ilan.wfb(debug)
+    await ilan.turn(52, 150)
+    await ilan.wfb(debug)
+    await ilan.drive_straight(-38, 500)
+    await ilan.wfb(debug)
+    await ilan.turn(-52, 150)
+    await ilan.wfb(debug)
+    await ilan.drive_straight(-21, 550 ,True,True,False)
+    await ilan.wfb(debug)
+    await ilan.drive_straight(10, 750,True,False,False)
+    await ilan.wfb(debug)
+    await ilan.drive_straight(-10, 750,True,False,False)
+#  חוזר לבית
+    await ilan.drive_straight(15, 500)
+    await ilan.wfb(debug)
+    await ilan.turn(42, 150)
+    await ilan.wfb(debug)
+    await ilan.drive_straight(78, 500,True,False,False)
+
+
+# async def mapog():
+#     debug=False
+#     for _ in range(2):
+#         await ilan.drive_straight(15,40)
+#         await ilan.wfb(debug)
+#         await ilan.drive_straight(-5,30)
+# async def seeds():
+#     debug=True
+#     await ilan.drive_straight(3,100)
 
 async def biologia():
     debug=True
-    await ilan.drive_straight(-35, 350)
+    await ilan.drive_straight(-35, 350,True,False,True)
     await wait(500)
     await ilan.drive_straight(50, 500)
 
@@ -106,12 +131,13 @@ colors_actions={
     },
     Color.YELLOW:{
         Button.BLUETOOTH: nature,
-        Button.LEFT: seeds,
+        # Button.LEFT: seeds,
         Button.RIGHT: monkeys,
     },
     Color.WHITE:{
-        Button.BLUETOOTH: garden
-    },
+        Button.BLUETOOTH: garden,
+        Button.RIGHT: tree,
+    },  
     Color.RED:{
         
     },
@@ -123,7 +149,7 @@ colors_actions={
 
     },
     Color.GREEN: {
-        Button.BLUETOOTH: mapog
+        # Button.BLUETOOTH: mapog
     }
 }
     
