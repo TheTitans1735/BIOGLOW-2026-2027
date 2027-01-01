@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 
 
+
+
 from pybricks.hubs import PrimeHub
 from pybricks.pupdevices import Motor, ColorSensor, ForceSensor
 from pybricks.robotics import DriveBase
@@ -10,6 +12,7 @@ from pybricks.parameters import Icon, Color, Button, Direction
 from robot import Robot,time_it,Stop, over_roll
 ilan=Robot()
 
+
 async def stop_all():
     """
     עוצר את כל המנועים
@@ -17,11 +20,28 @@ async def stop_all():
     ilan.motor_front.stop()
     ilan.left_motor.stop()
     ilan.right_motor.stop()
-    ilan.motor_front.stop()
+
+
+async def ring():
+    debug=True
+    await ilan.drive_straight(55, 500)
+    await ilan.wfb(debug)
+    await ilan.run_front_motor(100, -120)
+    await ilan.wfb(debug)
+    await ilan.drive_straight(-4, 500)
+    await ilan.turn_without_right_wheel(43, 150)
+    await ilan.wfb(debug)
+    await ilan.drive_straight(-10, 500)
+    
+    await ilan.run_front_motor(70, 30)
+    await ilan.wfb(debug)
+    await ilan.run_front_motor(-90, 500)
+    await ilan.wfb(debug)
+    await multitask(ilan.run_front_motor(-120, 400), ilan.drive_straight(-40, 500))
 
 async def garden():
-    debug=False
-    await ilan.drive_straight(8.5, 500)
+    debug=True
+    await ilan.drive_straight(11.5, 500)
     await ilan.wfb(debug)
     await ilan.run_front_motor_fast(70, 0.3)
     await ilan.wfb(debug)
@@ -71,11 +91,11 @@ async def tree():
     # יוצא מהבית
     await ilan.drive_straight(-40, 500)
     await ilan.wfb(debug)
-    await ilan.turn(52, 150)
+    await ilan.turn(47, 150)
     await ilan.wfb(debug)
-    await ilan.drive_straight(-38, 500)
+    await ilan.drive_straight(-35, 500)
     await ilan.wfb(debug)
-    await ilan.turn(-47, 150)
+    await ilan.turn(-39, 150)
     await ilan.wfb(debug)
     await ilan.drive_straight(-21, 400 ,True,True,False)
     await ilan.wfb(debug)
@@ -147,6 +167,7 @@ colors_actions={
     Color.WHITE:{
         Button.BLUETOOTH: garden,
         Button.RIGHT: tree,
+        Button.LEFT: ring,
     },  
     Color.RED:{
         
