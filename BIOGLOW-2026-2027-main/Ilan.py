@@ -77,11 +77,12 @@ async def tree():
     await ilan.wfb(debug)
     await ilan.turn(-47, 150)
     await ilan.wfb(debug)
-    await ilan.drive_straight(-21, 550 ,True,True,False)
+    await ilan.drive_straight(-21, 400 ,True,True,False)
     await ilan.wfb(debug)
     # מרים את הזרוע ומבצע את הפעולה
-    await ilan.drive_straight(10, 750,True,False,False)
+    await ilan.drive_straight(10, 500,True,False,False)
     await ilan.wfb(debug)
+
     await ilan.drive_straight(-10, 750,True,False,False)
 #  חוזר לבית
     await ilan.drive_straight(15, 500)
