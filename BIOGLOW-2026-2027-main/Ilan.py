@@ -68,16 +68,18 @@ async def nature():
     
 async def tree():
     debug=False
+    # יוצא מהבית
     await ilan.drive_straight(-40, 500)
     await ilan.wfb(debug)
     await ilan.turn(52, 150)
     await ilan.wfb(debug)
     await ilan.drive_straight(-38, 500)
     await ilan.wfb(debug)
-    await ilan.turn(-52, 150)
+    await ilan.turn(-47, 150)
     await ilan.wfb(debug)
     await ilan.drive_straight(-21, 550 ,True,True,False)
     await ilan.wfb(debug)
+    # מרים את הזרוע ומבצע את הפעולה
     await ilan.drive_straight(10, 750,True,False,False)
     await ilan.wfb(debug)
     await ilan.drive_straight(-10, 750,True,False,False)
